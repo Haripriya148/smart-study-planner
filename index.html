@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Smart Study Planner</h1>
+    <div class="top-actions">
+      <button id="exportBtn">Export JSON</button>
+      <input id="importFile" type="file" accept=".json" style="display:none" />
+      <button id="importBtn">Import JSON</button>
+      <button id="clearBtn" title="Clear all data">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel left">
+      <h2>Subjects</h2>
+      <form id="subjectForm" class="form-inline">
+        <input id="subjectName" placeholder="New subject name" required />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="subjectsList" class="list"></ul>
+    </section>
+
+    <section class="panel middle">
+      <h2>Sessions</h2>
+      <form id="sessionForm" class="form-vertical">
+        <select id="sessionSubject"></select>
+        <input id="sessionTitle" placeholder="Session title (e.g., Chapter 3)" required />
+        <input id="sessionDate" type="date" required />
+        <input id="sessionTime" type="time" />
+        <input id="sessionDuration" type="number" min="1" placeholder="Duration (mins)" required />
+        <textarea id="sessionNotes" placeholder="Notes (optional)"></textarea>
+        <div class="form-row">
+          <button type="submit">Add Session</button>
+          <button id="filterToday" type="button">Today</button>
+          <button id="showAll" type="button">All</button>
+        </div>
+      </form>
+
+      <input id="search" placeholder="Search sessions..." />
+      <ul id="sessionsList" class="list sessions"></ul>
+    </section>
+
+    <section class="panel right">
+      <h2>Overview</h2>
+      <div class="card">
+        <canvas id="progressChart" width="300" height="150"></canvas>
+        <div id="stats"></div>
+      </div>
+      <h3>Timeline</h3>
+      <div id="timeline" class="timeline"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with ❤️ — localStorage-based demo. Export your data to back up.
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
